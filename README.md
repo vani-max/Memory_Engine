@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Memory Engine
 
 A RAG-based personal knowledge system. Phase 1 provides account creation, JWT authentication, and a protected dashboard.
@@ -80,3 +81,6 @@ Copy `.env.example` to configure local development. Backend vars live in `backen
 - Document upload and ingestion
 - Vector embeddings via Qdrant
 - RAG-powered search and retrieval
+=======
+# Memory_Engine
+>>>>>>> 21d1d5c547c02a6efd63fea19d98d22557472a56
