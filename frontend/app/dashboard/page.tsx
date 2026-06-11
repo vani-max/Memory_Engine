@@ -1,33 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useUser } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
-import { getMe, User } from "@/lib/api";
-import { clearToken } from "@/lib/auth";
 
 export default function DashboardPage() {
-  const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { user, isLoaded } = useUser();
 
-  useEffect(() => {
-    async function loadUser() {
-      try {
-        const currentUser = await getMe();
-        setUser(currentUser);
-      } catch {
-        clearToken();
-        router.replace("/login");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadUser();
-  }, [router]);
-
-  if (loading) {
+  if (!isLoaded) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="text-sm text-text-muted">Loading...</p>
@@ -35,9 +14,10 @@ export default function DashboardPage() {
     );
   }
 
-  if (!user) {
-    return null;
-  }
+  const fullName =
+    user?.fullName ||
+    user?.firstName ||
+    user?.emailAddresses[0]?.emailAddress;
 
   return (
     <div className="min-h-screen">
@@ -47,7 +27,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
             Memory Engine
           </h1>
-          <p className="mt-2 text-text-muted">Welcome, {user.email}</p>
+          <p className="mt-2 text-text-muted">Welcome, {fullName}</p>
         </div>
 
         <div className="rounded-2xl bg-surface p-10">

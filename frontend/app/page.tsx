@@ -1,19 +1,17 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { isTokenValid } from "@/lib/auth";
 
 export default function HomePage() {
+  const { isLoaded, isSignedIn } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (isTokenValid()) {
-      router.replace("/dashboard");
-    } else {
-      router.replace("/login");
-    }
-  }, [router]);
+    if (!isLoaded) return;
+    router.replace(isSignedIn ? "/dashboard" : "/login");
+  }, [isLoaded, isSignedIn, router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center">
